@@ -1,4 +1,6 @@
 import json, os, time
+# Use ONE GPU. Kaggle's "T4 x2" shows two, and GRPOTrainer refuses to run with nn.DataParallel.
+os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")
 import torch
 from datasets import load_dataset
 from peft import LoraConfig
@@ -114,3 +116,4 @@ print(f"\nfinished {steps_done} steps in {elapsed/60:.1f} min  ->  {elapsed/max(
 trainer.save_model(OUTPUT_DIR)                    # final LoRA adapter
 with open(f"{OUTPUT_DIR}/log_history.json", "w") as f:
     json.dump(trainer.state.log_history, f, indent=1)
+print("saved adapter and log_history.json to", OUTPUT_DIR)
