@@ -114,3 +114,18 @@ def score(response, ref_value):
         "lenient_correct": l is not None and l == ref_value,
         "format_ok": format_ok(response),
     }
+
+# ------------------------------------------------------------ SFT targets ----
+_CALC_NOTE = re.compile(r"<<[^>]*>>")
+
+
+def solution_to_completion(solution):
+    """GSM8K reference solution -> '<reasoning></think><answer>N</answer>'.
+
+    The prompt already ends with the '<think>\\n' prefill, so the target starts with the
+    reasoning itself. Calculator notes like <<16-3-4=9>> are removed.
+    """
+    body, _, final = solution.partition("####")
+    reasoning = _CALC_NOTE.sub("", body).strip()
+    answer = final.strip().replace(",", "")
+    return f"{reasoning}</think><answer>{answer}</answer>"

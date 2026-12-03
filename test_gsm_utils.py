@@ -50,3 +50,12 @@ r = score(A("17"), ref);                     assert r == dict(strict_correct=Fal
 r = score(A("3") + A("18"), ref);            assert not r["strict_correct"] and not r["format_ok"]
 
 print("all checker tests passed")
+
+# SFT target conversion
+sol = ("Janet sells 16 - 3 - 4 = <<16-3-4=9>>9 duck eggs a day.\n"
+       "She makes 9 * 2 = $<<9*2=18>>18 every day at the farmer’s market.\n#### 18")
+tgt = solution_to_completion(sol)
+assert "<<" not in tgt and tgt.endswith("</think><answer>18</answer>")
+assert format_ok(PREFILL + tgt) and extract_strict(PREFILL + tgt) == 18
+assert solution_to_completion("so\n#### 1,200").endswith("<answer>1200</answer>")
+print("SFT conversion tests passed")
