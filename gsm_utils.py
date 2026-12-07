@@ -97,7 +97,7 @@ def extract_lenient(response):
 
 def format_ok(response):
     """True only for <think>real reasoning</think><answer>number</answer>."""
-    # each tag exactly once: stops "repeat the whole block" tricks
+    # stop "repeat the whole block" tricks
     for tag in ("<think>", "</think>", "<answer>", "</answer>"):
         if response.count(tag) != 1:
             return False

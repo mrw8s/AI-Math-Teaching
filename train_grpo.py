@@ -13,19 +13,19 @@ from reward import reward_correct, reward_format
 # ------------------------------------------------------------------ config ----
 MODEL_NAME        = "Qwen/Qwen2.5-0.5B-Instruct"
 OUTPUT_DIR        = "/kaggle/working/rl_run"
-MAX_STEPS         = 10        # 10 = crash test, 50 = timing test, then your real number
-MAX_MINUTES       = None      # e.g. 60: stop (and save) after this many minutes, whatever MAX_STEPS says
-NUM_GENERATIONS   = 8         # G: answers sampled per problem
-PROMPTS_PER_STEP  = 8         # problems per optimizer step  -> 64 completions per step
-MICRO_BATCH       = 8         # completions per forward/backward pass. Out of memory? lower to 4 or 2
+MAX_STEPS         = 10        # 10 = crash test, 50 = timing test
+MAX_MINUTES       = None      # stop (and save) after this many minutes
+NUM_GENERATIONS   = 8         # answers sampled per problem
+PROMPTS_PER_STEP  = 8         # problems per optimizer step  
+MICRO_BATCH       = 8         # completions per forward/backward pass
 LEARNING_RATE     = 2e-5
-BETA              = 0.02      # KL penalty. 0.0 = off (faster, no reference pass)
+BETA              = 0.02      # KL penalty
 TEMPERATURE       = 0.8       # same as the evaluation sampling
 MAX_COMPLETION    = 512
 LORA_R, LORA_ALPHA = 16, 32
 SAVE_STEPS        = 50
 LOG_STEPS         = 5
-N_VAL             = 100       # training problems held out for validation
+N_VAL             = 100       
 SEED              = 0
 # -------------------------------------------------------------------------------
 
@@ -40,7 +40,7 @@ if tok.pad_token is None:
 
 # ----------------------------------------------------------------- data ----
 train_full = load_dataset("openai/gsm8k", "main")["train"].shuffle(seed=SEED)
-val_idx = list(range(N_VAL))                       # first N_VAL after shuffling = held-out validation
+val_idx = list(range(N_VAL))                       # held-out validation
 with open(f"{OUTPUT_DIR}/val_indices.json", "w") as f:
     json.dump({"seed": SEED, "n_val": N_VAL, "note": "indices into train.shuffle(seed)[:n_val]"}, f)
 train = train_full.select(range(N_VAL, len(train_full)))
@@ -48,7 +48,7 @@ train = train_full.select(range(N_VAL, len(train_full)))
 
 def to_example(ex):
     return {"prompt": build_prompt_text(tok, ex["question"]),   # plain text, ends with the <think> prefill
-            "reference": ex["answer"]}                          # raw solution, '#### 18' at the end
+            "reference": ex["answer"]}                          # raw solution
 
 
 train = train.map(to_example, remove_columns=train.column_names)
@@ -59,7 +59,7 @@ try:
     model = AutoModelForCausalLM.from_pretrained(MODEL_NAME, dtype=torch.float16)
 except TypeError:                                                # older transformers
     model = AutoModelForCausalLM.from_pretrained(MODEL_NAME, torch_dtype=torch.float16)
-# If you get "Attempting to unscale FP16 gradients", load in torch.float32 instead (slower, more memory).
+
 
 peft_config = LoraConfig(
     r=LORA_R, lora_alpha=LORA_ALPHA, lora_dropout=0.0, task_type="CAUSAL_LM",
@@ -73,12 +73,12 @@ args = GRPOConfig(
     gradient_accumulation_steps=GRAD_ACCUM,
     num_generations=NUM_GENERATIONS,
     max_completion_length=MAX_COMPLETION,
-    # generation settings: identical to eval_gsm8k.py (no repetition penalty, no top-k/top-p cutoff)
+    # generation settings: similar to eval_gsm8k.py 
     temperature=TEMPERATURE, top_p=1.0, top_k=0, repetition_penalty=1.0,
     beta=BETA,
     learning_rate=LEARNING_RATE, lr_scheduler_type="constant", warmup_steps=0,
     reward_weights=[1.0, 0.2],                    # [reward_correct, reward_format]
-    fp16=True, bf16=False,                        # T4/P100 have no bf16
+    fp16=True, bf16=False,                       
     logging_steps=LOG_STEPS, log_completions=True, num_completions_to_print=2,
     save_strategy="steps", save_steps=SAVE_STEPS, save_only_model=True,
     report_to="none", seed=SEED,

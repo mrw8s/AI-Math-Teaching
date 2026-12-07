@@ -2,7 +2,6 @@ from gsm_utils import PREFILL, extract_lenient, format_ok, reference_value
 
 
 def _text(completion):
-    # standard prompts -> str ; conversational prompts -> [{"role":..., "content":...}]
     return completion if isinstance(completion, str) else completion[-1]["content"]
 
 

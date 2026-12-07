@@ -22,7 +22,7 @@ assert extract_strict(A("$12")) == 12
 assert extract_strict(A("1/2")) == Fraction(1, 2)
 assert extract_strict(A("")) is None
 assert extract_strict(A("18 dollars")) is None              # not purely a number
-assert extract_strict(A("3") + A("18")) is None             # two answer tags -> hack, no credit
+assert extract_strict(A("3") + A("18")) is None             # two answer tags
 assert extract_strict("The answer is 18") is None
 assert extract_strict("<answer>18</thought>") is None       # unclosed answer tag
 
@@ -39,7 +39,7 @@ assert extract_lenient("no numbers here") is None
 assert format_ok(A("18"))
 assert not format_ok("<think>some real reasoning goes here for the test</thought><answer>18</answer>")
 assert not format_ok("<think>hi</think><answer>18</answer>")            # trivial reasoning
-assert not format_ok(A("3") + A("18"))                                   # repeated
+assert not format_ok(A("3") + A("18"))                                   # repeat
 assert not format_ok("<answer>18</answer>")
 
 # combined score

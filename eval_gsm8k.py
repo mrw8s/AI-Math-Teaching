@@ -8,15 +8,15 @@ from gsm_utils import build_prompt_text, PREFILL, reference_value, score
 
 # ------------------------------------------------------------------ config ----
 MODEL_NAME   = "Qwen/Qwen2.5-0.5B-Instruct"
-ADAPTER_PATH = None          # e.g. "/kaggle/working/rl_run/checkpoint-500" for SFT/RL models
-TAG          = "base"        # names the output files: base / sft / rl
-N_TEST       = 500           # size of the fixed test subset (first N test problems). Try 20 first!
+ADAPTER_PATH = None          # "/kaggle/working/rl_run or sft_run" for SFT/RL models
+TAG          = "base"        # names of output files: base / sft / rl
+N_TEST       = 500           # first N test problems
 N_PASSK      = 200           # problems used for the sampled / pass@k evaluation (subset of N_TEST)
 K            = 8             # samples per problem for pass@k
 TEMP         = 0.8
 MAX_NEW      = 512
-BATCH_GREEDY = 32            # prompts per batch for greedy decoding
-BATCH_SAMPLE = 8             # prompts per batch for sampling (x K sequences each)
+BATCH_GREEDY = 32            
+BATCH_SAMPLE = 8             
 OUT_DIR      = "/kaggle/working"
 SEED         = 0
 # -------------------------------------------------------------------------------
@@ -25,7 +25,7 @@ torch.manual_seed(SEED)
 os.makedirs(OUT_DIR, exist_ok=True)
 
 tok = AutoTokenizer.from_pretrained(MODEL_NAME)
-tok.padding_side = "left"                      # required for batched generation
+tok.padding_side = "left"                      
 if tok.pad_token is None:
     tok.pad_token = tok.eos_token
 model = AutoModelForCausalLM.from_pretrained(MODEL_NAME, torch_dtype=torch.float16).to("cuda")
@@ -53,7 +53,7 @@ def generate(batch_prompts, sample, n=1):
     gen = out[:, enc["input_ids"].shape[1]:]
     texts = tok.batch_decode(gen, skip_special_tokens=True)
     lens = (gen != tok.pad_token_id).sum(dim=1).tolist()
-    # the prompt ended with the prefill, so add it back before scoring
+    
     return [PREFILL + t for t in texts], lens
 
 
@@ -113,7 +113,7 @@ summary = {
         f"pass@{K}_lenient": mean([any(s["lenient_correct"] for s, _ in g) for g in sampled]),
         "format_rate": mean([s["format_ok"] for s, _ in flat]),
         "avg_len_tokens": mean([L for _, L in flat]),
-        # share of problems where all K samples got the same lenient result (no GRPO signal)
+        
         "all_same_groups": mean([len({s["lenient_correct"] for s, _ in g}) == 1 for g in sampled]),
     },
 }

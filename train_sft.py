@@ -11,8 +11,8 @@ from gsm_utils import PREFILL, build_prompt_text, format_ok, solution_to_complet
 # ------------------------------------------------------------------ config ----
 MODEL_NAME     = "Qwen/Qwen2.5-0.5B-Instruct"
 OUTPUT_DIR     = "/kaggle/working/sft_run"
-N_TRAIN        = 960        # Match the RL run: (RL steps) x 8   (120 steps -> 960)
-N_VAL          = 100        # skipped: same 100 held-out training problems as train_grpo.py
+N_TRAIN        = 960        # Match the RL run: (RL steps) x 8
+N_VAL          = 100        
 EPOCHS         = 1
 MICRO_BATCH    = 8          
 GRAD_ACCUM     = 2          # 8 x 2 = 16 examples per optimizer step
@@ -63,7 +63,7 @@ args = SFTConfig(
     gradient_accumulation_steps=GRAD_ACCUM,
     learning_rate=LEARNING_RATE, lr_scheduler_type="cosine", warmup_steps=5,
     max_length=MAX_LENGTH,
-    completion_only_loss=True,                    # learn only the solution, not the prompt
+    completion_only_loss=True,                    
     fp16=True, bf16=False,
     logging_steps=5, save_strategy="no", report_to="none", seed=SEED,
 )
