@@ -61,7 +61,7 @@ args = SFTConfig(
     num_train_epochs=EPOCHS,
     per_device_train_batch_size=MICRO_BATCH,
     gradient_accumulation_steps=GRAD_ACCUM,
-    learning_rate=LEARNING_RATE, lr_scheduler_type="cosine", warmup_ratio=0.1,
+    learning_rate=LEARNING_RATE, lr_scheduler_type="cosine", warmup_steps=5,
     max_length=MAX_LENGTH,
     completion_only_loss=True,                    # learn only the solution, not the prompt
     fp16=True, bf16=False,
