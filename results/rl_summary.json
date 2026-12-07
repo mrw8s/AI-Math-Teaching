@@ -1,0 +1,26 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "/kaggle/input/notebooks/hollyhernan/mathproblems/rl_run",
+  "tag": "rl",
+  "n_test": 500,
+  "n_passk": 200,
+  "k": 8,
+  "temperature": 0.8,
+  "max_new_tokens": 512,
+  "gpu": "Tesla T4",
+  "greedy": {
+    "strict_acc": 0.496,
+    "lenient_acc": 0.498,
+    "format_rate": 0.982,
+    "avg_len_tokens": 128.586
+  },
+  "sampled": {
+    "pass@1_strict": 0.435,
+    "pass@1_lenient": 0.438125,
+    "pass@8_strict": 0.765,
+    "pass@8_lenient": 0.765,
+    "format_rate": 0.985,
+    "avg_len_tokens": 131.1925,
+    "all_same_groups": 0.425
+  }
+}
