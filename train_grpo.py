@@ -13,8 +13,8 @@ from reward import reward_correct, reward_format
 # ------------------------------------------------------------------ config ----
 MODEL_NAME        = "Qwen/Qwen2.5-0.5B-Instruct"
 OUTPUT_DIR        = "/kaggle/working/rl_run"
-MAX_STEPS         = 10        # 10 = crash test, 50 = timing test
-MAX_MINUTES       = None      # stop (and save) after this many minutes
+MAX_STEPS         = 120        # 10 = practice test, 120 = real test
+MAX_MINUTES       = 80      # stop (and save) after this many minutes
 NUM_GENERATIONS   = 8         # answers sampled per problem
 PROMPTS_PER_STEP  = 8         # problems per optimizer step  
 MICRO_BATCH       = 8         # completions per forward/backward pass
@@ -23,7 +23,7 @@ BETA              = 0.02      # KL penalty
 TEMPERATURE       = 0.8       # same as the evaluation sampling
 MAX_COMPLETION    = 512
 LORA_R, LORA_ALPHA = 16, 32
-SAVE_STEPS        = 50
+SAVE_STEPS        = 25
 LOG_STEPS         = 5
 N_VAL             = 100       
 SEED              = 0
