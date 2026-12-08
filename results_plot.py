@@ -10,7 +10,7 @@ def load_json(path):
         return json.load(file)
 
 #Generate evaluation comparison plot
-def plot_evaluation(base, rl, output_dir):
+def plot_evaluation(base, sft, rl, output_dir):
     metrics = [
         ("Greedy strict", "greedy", "strict_acc"),
         ("Greedy lenient", "greedy", "lenient_acc"),
@@ -24,16 +24,19 @@ def plot_evaluation(base, rl, output_dir):
 
     labels = [label for label, _, _ in metrics]
     base_values = [base[group][key] * 100 for _, group, key in metrics]
+    sft_values = [sft[group][key] * 100 for _, group, key in metrics]
     rl_values = [rl[group][key] * 100 for _, group, key in metrics]
 
     x = range(len(labels))
-    width = 0.38
+    width = 0.22
+    gap = 0.03
     fig, ax = plt.subplots(figsize=(12, 6))
-    ax.bar([i - width / 2 for i in x], base_values, width, label="Base")
-    ax.bar([i + width / 2 for i in x], rl_values, width, label="RL")
+    ax.bar([i - width - gap for i in x], base_values, width, label="Base")
+    ax.bar(list(x), sft_values, width, label="SFT")
+    ax.bar([i + width + gap for i in x], rl_values, width, label="RL")
 
     ax.set_ylabel("Rate (%)")
-    ax.set_title("Evaluation: Base vs RL")
+    ax.set_title("Evaluation: Base vs SFT vs RL")
     ax.set_xticks(list(x), labels, rotation=25, ha="right")
     ax.set_ylim(0, 100)
     ax.legend()
@@ -107,6 +110,7 @@ def main():
     data_dir = script_dir / "results"  
     parser = argparse.ArgumentParser(description="Plot base/RL evaluation and training results.")
     parser.add_argument("--base", type=Path, default=data_dir / "base_summary.json")
+    parser.add_argument("--sft", type=Path, default=data_dir / "sft_summary.json")
     parser.add_argument("--rl", type=Path, default=data_dir / "rl_summary.json")
     parser.add_argument("--history", type=Path, default=data_dir / "rl_log_history.json")
     parser.add_argument("--output-dir", type=Path, default=script_dir / "graphs")
@@ -115,7 +119,7 @@ def main():
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    plot_evaluation(load_json(args.base), load_json(args.rl), output_dir)
+    plot_evaluation(load_json(args.base), load_json(args.sft), load_json(args.rl), output_dir)
     plot_training(load_json(args.history), output_dir)
     print(f"Graphs saved to {output_dir.resolve()}")
 

@@ -1,5 +1,6 @@
 import json, os, time
 import numpy as np
+import argparse
 import torch
 from datasets import load_dataset
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -20,6 +21,14 @@ BATCH_SAMPLE = 8
 OUT_DIR      = "/kaggle/working"
 SEED         = 0
 # -------------------------------------------------------------------------------
+
+# Command-line options
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--tag", default=TAG)
+_ap.add_argument("--adapter", default=ADAPTER_PATH)
+_ap.add_argument("--out-dir", default=OUT_DIR)
+_args = _ap.parse_args()
+TAG, ADAPTER_PATH, OUT_DIR = _args.tag, _args.adapter, _args.out_dir
 
 torch.manual_seed(SEED)
 os.makedirs(OUT_DIR, exist_ok=True)

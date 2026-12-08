@@ -1,0 +1,26 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "/kaggle/working/sft_run",
+  "tag": "sft",
+  "n_test": 500,
+  "n_passk": 200,
+  "k": 8,
+  "temperature": 0.8,
+  "max_new_tokens": 512,
+  "gpu": "Tesla T4",
+  "greedy": {
+    "strict_acc": 0.372,
+    "lenient_acc": 0.372,
+    "format_rate": 0.986,
+    "avg_len_tokens": 104.932
+  },
+  "sampled": {
+    "pass@1_strict": 0.253125,
+    "pass@1_lenient": 0.254375,
+    "pass@8_strict": 0.65,
+    "pass@8_lenient": 0.655,
+    "format_rate": 0.994375,
+    "avg_len_tokens": 105.12375,
+    "all_same_groups": 0.355
+  }
+}
