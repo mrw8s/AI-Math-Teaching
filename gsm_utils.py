@@ -14,7 +14,7 @@ FEWSHOT_A = (
     "<think>3 bags of 4 apples is 3*4=12 apples. He has 5+12=17 apples. "
     "After giving away 6, he has 17-6=11.</think><answer>11</answer>"
 )
-PREFILL = "<think>\n"  # added to the end of every prompt; add it back to the completion before scoring
+PREFILL = "<think>\n"  # added to the end of every prompt;
 
 
 def build_messages(question):
@@ -123,7 +123,7 @@ def solution_to_completion(solution):
     """GSM8K reference solution -> '<reasoning></think><answer>N</answer>'.
 
     The prompt already ends with the '<think>\\n' prefill, so the target starts with the
-    reasoning itself. Calculator notes like <<16-3-4=9>> are removed.
+    reasoning itself.
     """
     body, _, final = solution.partition("####")
     reasoning = _CALC_NOTE.sub("", body).strip()

@@ -1,5 +1,5 @@
 import json, os, time
-# Use ONE GPU. Kaggle's "T4 x2" shows two, and GRPOTrainer refuses to run with nn.DataParallel.
+# Use ONE GPU. Kaggle's "T4 x2" shows two.
 os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")
 import torch
 from datasets import load_dataset
@@ -13,8 +13,8 @@ from reward import reward_correct, reward_format
 # ------------------------------------------------------------------ config ----
 MODEL_NAME        = "Qwen/Qwen2.5-0.5B-Instruct"
 OUTPUT_DIR        = "/kaggle/working/rl_run"
-MAX_STEPS         = 120        # 10 = practice test, 120 = real test
-MAX_MINUTES       = 80      # stop (and save) after this many minutes
+MAX_STEPS         = 120       # 10 = practice test, 120 = real test
+MAX_MINUTES       = 80        # stop (and save) after this many minutes
 NUM_GENERATIONS   = 8         # answers sampled per problem
 PROMPTS_PER_STEP  = 8         # problems per optimizer step  
 MICRO_BATCH       = 8         # completions per forward/backward pass
