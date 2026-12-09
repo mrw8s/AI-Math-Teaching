@@ -53,7 +53,7 @@ Run the eval_gsm8k file and make sure the JSON files are saved somewhere.
 Run the results_plot file and observe the results.
 
 ## Results and Plots
-All the summary and log_history files are saved under a results/ folder and all the plots created get saved under the graphs/ folder.
+All the summary and log_history files are saved under a ```results/``` folder and all the plots created get saved under the ```graphs/``` folder.
 
 ## Team
 [@mrw8s](https://github.com/mrw8s) · [@hholly522](https://github.com/hholly522)
