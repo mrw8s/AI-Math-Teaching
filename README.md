@@ -33,7 +33,7 @@ then run these cells:
 !bash run_all.sh
 
 ```
-``` bash run_all.sh ``` runs all the steps need and takes about 2-3 hours.
+``` run_all.sh ``` runs all the steps need and takes about 2-3 hours.
 
 ### Or Option 2: 
 
